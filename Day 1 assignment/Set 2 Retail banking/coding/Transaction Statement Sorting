@@ -1,0 +1,119 @@
+
+class Transaction {
+    String transactionId;
+    int amount;
+    int postingDate;
+
+    Transaction(String transactionId, int amount, int postingDate) {
+        this.transactionId = transactionId;
+        this.amount = amount;
+        this.postingDate = postingDate;
+    }
+
+    public String toString() {
+        return transactionId + " | Amount: " + amount
+                + " | Day: " + postingDate;
+    }
+}
+
+public class Main {
+
+    // Insertion Sort - O(n^2)
+    static void insertionSort(Transaction[] transactions) {
+
+        for (int i = 1; i < transactions.length; i++) {
+
+            Transaction key = transactions[i];
+            int j = i - 1;
+
+            while (j >= 0 &&
+                   transactions[j].postingDate > key.postingDate) {
+
+                transactions[j + 1] = transactions[j];
+                j--;
+            }
+
+            transactions[j + 1] = key;
+        }
+    }
+
+    // Merge Sort - O(n log n)
+    static void mergeSort(Transaction[] transactions,
+                          int left, int right) {
+
+        if (left < right) {
+
+            int mid = left + (right - left) / 2;
+
+            mergeSort(transactions, left, mid);
+            mergeSort(transactions, mid + 1, right);
+
+            merge(transactions, left, mid, right);
+        }
+    }
+
+    static void merge(Transaction[] transactions,
+                      int left, int mid, int right) {
+
+        Transaction[] temp =
+                new Transaction[right - left + 1];
+
+        int i = left;
+        int j = mid + 1;
+        int k = 0;
+
+        while (i <= mid && j <= right) {
+
+            // <= maintains stability
+            if (transactions[i].postingDate
+                    <= transactions[j].postingDate) {
+
+                temp[k++] = transactions[i++];
+            } else {
+                temp[k++] = transactions[j++];
+            }
+        }
+
+        while (i <= mid) {
+            temp[k++] = transactions[i++];
+        }
+
+        while (j <= right) {
+            temp[k++] = transactions[j++];
+        }
+
+        for (int x = 0; x < temp.length; x++) {
+            transactions[left + x] = temp[x];
+        }
+    }
+
+    static void display(Transaction[] transactions) {
+
+        for (Transaction t : transactions) {
+            System.out.println(t);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Transaction[] transactions = {
+            new Transaction("T101", 500, 21),
+            new Transaction("T102", 700, 18),
+            new Transaction("T103", 300, 21),
+            new Transaction("T104", 900, 19),
+            new Transaction("T105", 400, 20)
+        };
+
+        Transaction[] insertionData = transactions.clone();
+        Transaction[] mergeData = transactions.clone();
+
+        System.out.println("Insertion Sort Result:");
+        insertionSort(insertionData);
+        display(insertionData);
+
+        System.out.println("\nMerge Sort Result:");
+        mergeSort(mergeData, 0, mergeData.length - 1);
+        display(mergeData);
+    }
+}
+

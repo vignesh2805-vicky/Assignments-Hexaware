@@ -1,0 +1,140 @@
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Queue;
+
+public class Main {
+
+    // Custom Stack implementation
+    static class MyStack {
+        int[] stack = new int[5];
+        int top = -1;
+
+        void push(int orderId) {
+            if (top == stack.length - 1) {
+                System.out.println("Stack is full");
+                return;
+            }
+
+            stack[++top] = orderId;
+        }
+
+        int pop() {
+            if (top == -1) {
+                System.out.println("Stack is empty");
+                return -1;
+            }
+
+            return stack[top--];
+        }
+
+        int peek() {
+            if (top == -1) {
+                return -1;
+            }
+
+            return stack[top];
+        }
+    }
+
+    // Custom Queue implementation
+    static class MyQueue {
+        int[] queue = new int[5];
+        int front = 0;
+        int rear = -1;
+        int size = 0;
+
+        void enqueue(int orderId) {
+            if (size == queue.length) {
+                System.out.println("Queue is full");
+                return;
+            }
+
+            rear = (rear + 1) % queue.length;
+            queue[rear] = orderId;
+            size++;
+        }
+
+        int dequeue() {
+            if (size == 0) {
+                System.out.println("Queue is empty");
+                return -1;
+            }
+
+            int orderId = queue[front];
+            front = (front + 1) % queue.length;
+            size--;
+
+            return orderId;
+        }
+
+        int peek() {
+            if (size == 0) {
+                return -1;
+            }
+
+            return queue[front];
+        }
+    }
+
+    public static void main(String[] args) {
+
+        // Custom Stack
+        System.out.println("CUSTOM STACK");
+
+        MyStack stack = new MyStack();
+
+        stack.push(101);
+        stack.push(102);
+        stack.push(103);
+
+        System.out.println("Undo latest edit: " + stack.pop());
+        System.out.println("Latest remaining edit: " + stack.peek());
+
+
+        // Custom Queue
+        System.out.println("\nCUSTOM QUEUE");
+
+        MyQueue queue = new MyQueue();
+
+        queue.enqueue(201);
+        queue.enqueue(202);
+        queue.enqueue(203);
+
+        System.out.println("Dispatched order: " + queue.dequeue());
+        System.out.println("Next order: " + queue.peek());
+
+
+        // Built-in Stack using Deque
+        System.out.println("\nBUILT-IN STACK");
+
+        Deque<Integer> builtInStack = new ArrayDeque<>();
+
+        builtInStack.push(101);
+        builtInStack.push(102);
+        builtInStack.push(103);
+
+        System.out.println("Undo latest edit: "
+                + builtInStack.pop());
+
+        System.out.println("Latest remaining edit: "
+                + builtInStack.peek());
+
+
+        // Built-in Queue
+        System.out.println("\nBUILT-IN QUEUE");
+
+        Queue<Integer> builtInQueue = new ArrayDeque<>();
+
+        builtInQueue.offer(201);
+        builtInQueue.offer(202);
+        builtInQueue.offer(203);
+
+        System.out.println("Dispatched order: "
+                + builtInQueue.poll());
+
+        System.out.println("Next order: "
+                + builtInQueue.peek());
+    }
+}
+

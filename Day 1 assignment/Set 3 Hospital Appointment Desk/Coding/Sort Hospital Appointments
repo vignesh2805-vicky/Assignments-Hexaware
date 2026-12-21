@@ -1,0 +1,166 @@
+
+class Appointment {
+
+    String patientName;
+    int urgency;
+    int arrivalTime;
+
+    Appointment(String patientName, int urgency, int arrivalTime) {
+        this.patientName = patientName;
+        this.urgency = urgency;
+        this.arrivalTime = arrivalTime;
+    }
+
+    void display() {
+        System.out.println(
+            patientName + " | Urgency: " + urgency +
+            " | Arrival: " + arrivalTime);
+    }
+}
+
+public class AppointmentSorting {
+
+    static int selectionSwaps = 0;
+    static int quickSwaps = 0;
+
+    // Returns true if appointment a has higher priority
+    static boolean higherPriority(Appointment a, Appointment b) {
+
+        if (a.urgency != b.urgency) {
+            return a.urgency > b.urgency;
+        }
+
+        return a.arrivalTime < b.arrivalTime;
+    }
+
+    // Selection Sort
+    static void selectionSort(Appointment[] arr) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            int best = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (higherPriority(arr[j], arr[best])) {
+                    best = j;
+                }
+            }
+
+            if (best != i) {
+
+                Appointment temp = arr[i];
+                arr[i] = arr[best];
+                arr[best] = temp;
+
+                selectionSwaps++;
+            }
+        }
+    }
+
+    // Quick Sort
+    static void quickSort(Appointment[] arr, int low, int high) {
+
+        if (low < high) {
+
+            int pivot = partition(arr, low, high);
+
+            quickSort(arr, low, pivot - 1);
+            quickSort(arr, pivot + 1, high);
+        }
+    }
+
+    static int partition(Appointment[] arr, int low, int high) {
+
+        Appointment pivot = arr[high];
+
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (higherPriority(arr[j], pivot)) {
+
+                i++;
+
+                Appointment temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+
+                if (i != j) {
+                    quickSwaps++;
+                }
+            }
+        }
+
+        Appointment temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+
+        if (i + 1 != high) {
+            quickSwaps++;
+        }
+
+        return i + 1;
+    }
+
+    // Display appointments
+    static void display(Appointment[] arr) {
+
+        for (Appointment a : arr) {
+            a.display();
+        }
+    }
+
+    // Copy original array
+    static Appointment[] copyArray(Appointment[] original) {
+
+        Appointment[] copy = new Appointment[original.length];
+
+        for (int i = 0; i < original.length; i++) {
+            copy[i] = original[i];
+        }
+
+        return copy;
+    }
+
+    public static void main(String[] args) {
+
+        Appointment[] original = {
+            new Appointment("Vicky", 2, 1030),
+            new Appointment("Vijay", 3, 900),
+            new Appointment("Kamal", 2, 930),
+            new Appointment("Naveen", 1, 830),
+            new Appointment("Raghav", 3, 1000)
+        };
+
+        Appointment[] selection = copyArray(original);
+        Appointment[] quick = copyArray(original);
+
+        // Selection Sort
+        long start1 = System.nanoTime();
+
+        selectionSort(selection);
+
+        long end1 = System.nanoTime();
+
+        // Quick Sort
+        long start2 = System.nanoTime();
+
+        quickSort(quick, 0, quick.length - 1);
+
+        long end2 = System.nanoTime();
+
+        System.out.println("SELECTION SORT");
+        display(selection);
+
+        System.out.println("Swaps: " + selectionSwaps);
+        System.out.println("Time: " + (end1 - start1) + " ns");
+
+        System.out.println("\nQUICK SORT");
+        display(quick);
+
+        System.out.println("Swaps: " + quickSwaps);
+        System.out.println("Time: " + (end2 - start2) + " ns");
+    }
+}
+

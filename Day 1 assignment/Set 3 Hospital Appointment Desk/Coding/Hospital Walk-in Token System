@@ -1,0 +1,83 @@
+
+class MyQueue {
+    String[] patients = new String[5];
+    int front = 0;
+    int rear = -1;
+
+    void enqueue(String patient) {
+        if (rear == patients.length - 1) {
+            System.out.println("Queue is full");
+            return;
+        }
+
+        rear++;
+        patients[rear] = patient;
+        System.out.println(patient + " added to queue");
+    }
+
+    void dequeue() {
+        if (front > rear) {
+            System.out.println("Queue is empty");
+            return;
+        }
+
+        System.out.println(patients[front] + " attended");
+        front++;
+    }
+}
+
+class MyStack {
+    String[] patients = new String[5];
+    int top = -1;
+
+    void push(String patient) {
+        if (top == patients.length - 1) {
+            System.out.println("Stack is full");
+            return;
+        }
+
+        top++;
+        patients[top] = patient;
+        System.out.println(patient + " added to history");
+    }
+
+    void pop() {
+        if (top == -1) {
+            System.out.println("Stack is empty");
+            return;
+        }
+
+        System.out.println(patients[top] + " removed from history");
+        top--;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Queue example
+        System.out.println("WALK-IN PATIENT QUEUE");
+
+        MyQueue queue = new MyQueue();
+
+        queue.enqueue("Vicky");
+        queue.enqueue("Vijay");
+        queue.enqueue("Kamal");
+
+        queue.dequeue();
+        queue.dequeue();
+
+        // Stack example
+        System.out.println("\nRECENTLY VIEWED PATIENTS");
+
+        MyStack stack = new MyStack();
+
+        stack.push("Vicky");
+        stack.push("Vijay");
+        stack.push("Kamal");
+
+        stack.pop();
+        stack.pop();
+    }
+}
+

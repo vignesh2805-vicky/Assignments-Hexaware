@@ -1,0 +1,61 @@
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+
+class Order {
+    int orderId;
+    String customerId;
+    int amount;
+    LocalDateTime createdAt;
+
+    Order(int orderId, String customerId, int amount,
+          String createdAt) {
+
+        this.orderId = orderId;
+        this.customerId = customerId;
+        this.amount = amount;
+        this.createdAt = LocalDateTime.parse(createdAt);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Order[] orders = {
+            new Order(101, "C101", 500, "2026-12-21T10:15:10"),
+            new Order(102, "C102", 700, "2026-12-21T10:16:20"),
+            new Order(103, "C101", 500, "2026-12-21T10:15:45"),
+            new Order(104, "C103", 900, "2026-12-21T10:17:05"),
+            new Order(105, "C102", 700, "2026-12-21T10:16:55")
+        };
+
+        HashSet<String> orderSet = new HashSet<>();
+
+        DateTimeFormatter formatter =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        for (Order order : orders) {
+
+            String minute = order.createdAt.format(formatter);
+
+            String key = order.customerId + "-"
+                       + order.amount + "-"
+                       + minute;
+
+            if (orderSet.contains(key)) {
+                System.out.println(
+                    "Duplicate Order Found: " + order.orderId
+                );
+            } else {
+                orderSet.add(key);
+
+                System.out.println(
+                    "Unique Order: " + order.orderId
+                );
+            }
+        }
+    }
+}
+

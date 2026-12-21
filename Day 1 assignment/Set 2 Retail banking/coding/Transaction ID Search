@@ -1,0 +1,73 @@
+
+public class Main {
+
+    // Linear Search
+    static int linearSearch(int[] ids, int target) {
+        int comparisons = 0;
+
+        for (int i = 0; i < ids.length; i++) {
+            comparisons++;
+
+            if (ids[i] == target) {
+                System.out.println(
+                    "Linear Search Comparisons: " + comparisons
+                );
+                return i;
+            }
+        }
+
+        System.out.println(
+            "Linear Search Comparisons: " + comparisons
+        );
+        return -1;
+    }
+
+    // Binary Search
+    static int binarySearch(int[] ids, int target) {
+        int low = 0;
+        int high = ids.length - 1;
+        int comparisons = 0;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            comparisons++;
+
+            if (ids[mid] == target) {
+                System.out.println(
+                    "Binary Search Comparisons: " + comparisons
+                );
+                return mid;
+            } else if (target < ids[mid]) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+
+        System.out.println(
+            "Binary Search Comparisons: " + comparisons
+        );
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        int[] transactionIds = new int[100000];
+
+        // Generate sorted transaction IDs
+        for (int i = 0; i < transactionIds.length; i++) {
+            transactionIds[i] = 100001 + i;
+        }
+
+        int target = 150000;
+
+        System.out.println("Target Transaction ID: " + target);
+
+        int linearResult = linearSearch(transactionIds, target);
+        System.out.println("Linear Search Position: " + linearResult);
+
+        int binaryResult = binarySearch(transactionIds, target);
+        System.out.println("Binary Search Position: " + binaryResult);
+    }
+}
+

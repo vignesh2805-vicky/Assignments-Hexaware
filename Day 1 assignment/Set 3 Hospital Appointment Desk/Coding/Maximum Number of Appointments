@@ -1,0 +1,120 @@
+
+import java.util.Arrays;
+import java.util.Comparator;
+
+class Appointment {
+    String name;
+    int start;
+    int end;
+
+    Appointment(String name, int start, int end) {
+        this.name = name;
+        this.start = start;
+        this.end = end;
+    }
+}
+
+public class Main {
+
+    // Find the latest appointment that does not overlap
+    static int findPrevious(Appointment[] a, int index) {
+
+        int low = 0;
+        int high = index - 1;
+        int answer = -1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (a[mid].end <= a[index].start) {
+                answer = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return answer;
+    }
+
+    // Dynamic Programming approach
+    static void dynamicProgramming(Appointment[] a) {
+
+        int n = a.length;
+
+        int[] dp = new int[n + 1];
+        int[] previous = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            previous[i] = findPrevious(a, i);
+        }
+
+        for (int i = 1; i <= n; i++) {
+
+            int include = 1 + dp[previous[i - 1] + 1];
+            int exclude = dp[i - 1];
+
+            dp[i] = Math.max(include, exclude);
+        }
+
+        System.out.println("Maximum appointments using DP: " + dp[n]);
+
+        // Reconstruct selected appointments
+        System.out.println("Selected appointments:");
+
+        int i = n;
+
+        while (i > 0) {
+
+            int include = 1 + dp[previous[i - 1] + 1];
+
+            if (include > dp[i - 1]) {
+                System.out.println(a[i - 1].name);
+                i = previous[i - 1] + 1;
+            } else {
+                i--;
+            }
+        }
+    }
+
+    // Greedy approach
+    static void greedy(Appointment[] a) {
+
+        int count = 0;
+        int lastEnd = -1;
+
+        System.out.println("\nGreedy selected appointments:");
+
+        for (Appointment appointment : a) {
+
+            if (appointment.start >= lastEnd) {
+
+                System.out.println(appointment.name);
+                lastEnd = appointment.end;
+                count++;
+            }
+        }
+
+        System.out.println("Maximum appointments using Greedy: " + count);
+    }
+
+    public static void main(String[] args) {
+
+        Appointment[] appointments = {
+            new Appointment("Vicky", 900, 1000),
+            new Appointment("Vijay", 930, 1100),
+            new Appointment("Kamal", 1000, 1100),
+            new Appointment("Naveen", 1100, 1200),
+            new Appointment("Raghav", 1030, 1200)
+        };
+
+        // Sort by ending time, then starting time
+        Arrays.sort(appointments,
+            Comparator.comparingInt((Appointment a) -> a.end)
+                      .thenComparingInt(a -> a.start));
+
+        dynamicProgramming(appointments);
+        greedy(appointments);
+    }
+}
+

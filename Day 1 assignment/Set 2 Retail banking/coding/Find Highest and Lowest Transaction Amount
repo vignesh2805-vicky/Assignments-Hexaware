@@ -1,0 +1,83 @@
+
+class Result {
+    int min;
+    int max;
+
+    Result(int min, int max) {
+        this.min = min;
+        this.max = max;
+    }
+}
+
+public class TransactionMinMax {
+
+    // Brute Force Approach
+    static void bruteForce(int[] arr) {
+
+        int min = arr[0];
+        int max = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        System.out.println("Brute Force Approach");
+        System.out.println("Lowest Amount: " + min);
+        System.out.println("Highest Amount: " + max);
+    }
+
+    // Divide and Conquer Approach
+    static Result findMinMax(int[] arr, int low, int high) {
+
+        // Base Case 1: Only one element
+        if (low == high) {
+            return new Result(arr[low], arr[low]);
+        }
+
+        // Base Case 2: Two elements
+        if (high == low + 1) {
+
+            if (arr[low] < arr[high]) {
+                return new Result(arr[low], arr[high]);
+            } else {
+                return new Result(arr[high], arr[low]);
+            }
+        }
+
+        // Divide the array
+        int mid = (low + high) / 2;
+
+        Result left = findMinMax(arr, low, mid);
+        Result right = findMinMax(arr, mid + 1, high);
+
+        // Combine the results
+        int min = Math.min(left.min, right.min);
+        int max = Math.max(left.max, right.max);
+
+        return new Result(min, max);
+    }
+
+    public static void main(String[] args) {
+
+        int[] amounts = {500, 1200, 300, 2500, 800, 100};
+
+        bruteForce(amounts);
+
+        Result result = findMinMax(
+            amounts, 0, amounts.length - 1);
+
+        System.out.println();
+
+        System.out.println("Divide and Conquer Approach");
+        System.out.println("Lowest Amount: " + result.min);
+        System.out.println("Highest Amount: " + result.max);
+    }
+}
+
