@@ -1,0 +1,76 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of hours: ");
+        int n = sc.nextInt();
+
+        int[] parcels = new int[n];
+
+        System.out.println("Enter parcel counts:");
+
+        for (int i = 0; i < n; i++) {
+
+            parcels[i] = sc.nextInt();
+        }
+
+        int window = 4;
+
+        if (n < 4) {
+
+            System.out.println("Not Enough Hours");
+
+            sc.close();
+            return;
+        }
+
+        int sum = 0;
+
+        // Calculate first 4-hour total
+        for (int i = 0; i < 4; i++) {
+
+            sum = sum + parcels[i];
+        }
+
+        int max = sum;
+
+        int start = 0;
+
+        // Move the window
+        for (int i = 4; i < n; i++) {
+
+            sum = sum - parcels[i - 4];
+
+            sum = sum + parcels[i];
+
+            if (sum > max) {
+
+                max = sum;
+
+                start = i - 3;
+            }
+        }
+
+        double average = (double) max / 4;
+
+        System.out.println(
+            "Highest 4-Hour Total: " + max);
+
+        System.out.println(
+            "Highest Average: " + average);
+
+        System.out.println(
+            "Starting Hour: " + (start + 1));
+
+        System.out.println(
+            "Ending Hour: " + (start + 4));
+
+        sc.close();
+    }
+}
+

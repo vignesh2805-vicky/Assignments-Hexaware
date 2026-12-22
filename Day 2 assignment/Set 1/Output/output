@@ -1,0 +1,130 @@
+set 1- E-Commerce Catalogue and traffic analysis
+
+SAMPLE INPUT & OUTPUTS
+
+
+
+1—E-Commerce Catalogue using Binary Search Tree (BST)
+
+Input:
+
+Electronics
+Clothing
+Books
+Furniture
+Beauty
+Grocery
+Sports
+Toys
+Shoes
+Mobile
+Laptop
+Watch
+Kitchen
+Jewellery
+Bags
+
+Output:
+
+Inorder Traversal:
+Appliances Beauty Books Cameras Decor Electronics Fashion Footwear Furniture Games Grocery Health Jewelry Kitchen Laptops
+
+Preorder Traversal:
+Electronics Books Beauty Appliances Cameras Decor Fashion Grocery Furniture Footwear Games Health Jewelry Kitchen Laptops
+
+Postorder Traversal:
+Appliances Beauty Decor Cameras Books Footwear Games Furniture Laptops Kitchen Jewelry Health Grocery Fashion Electronics
+
+Category Found
+
+---------------------------
+
+2- Hashing with Chaining and HashMap
+
+Input:
+
+SKU-1
+SKU-2
+SKU-3
+...
+SKU-100000
+
+Output:
+
+ Collision Demonstration:
+Bucket 1: SKU-106 -> SKU-101 -> null
+
+Both SKUs have the same index.
+
+Lookup Comparison:
+Custom Hash Table: [execution time] ms
+Java HashMap: [execution time] ms
+
+---------------------------
+
+3:Graph – Microservice Deployment Dependencies
+
+Input:
+
+Cart -> Pricing
+Pricing -> Inventory
+Inventory -> Payment
+Payment -> Order
+
+Output:
+
+Normal Graph:
+
+Deployment Order:
+Cart Pricing Inventory Payment Order
+
+Cycle Exists: false
+
+After Adding Circular Dependency:
+
+Circular Dependency Detected!
+Cycle Exists: true
+
+---------------------------
+
+4: Graph – Microservice Deployment Dependencies
+
+Input:
+
+Minute range	Requests per minute	Number of values
+1–600	1	600
+601–780	10	180
+781–1440	1	660
+
+Output:
+
+Enter requests for 1440 minutes:
+
+Maximum requests: 3600
+Busiest window starts at minute: 180
+Busiest window ends at minute: 359
+
+---------------------------------------
+
+5:Two Pointers
+
+Input:
+
+Order Values:
+10, 20, 30, 40, 50, 60, 70
+
+Gift Card Value:
+90
+
+Output:
+
+Gift Card Value: 90
+
+Matching Pairs:
+20 + 70 = 90
+30 + 60 = 90
+40 + 50 = 90
+
+
+
+

@@ -1,0 +1,135 @@
+Set 3 – Logistics Network and Delivery Windows
+SAMPLE INPUTS & OUTPUTS:
+
+1 – BST (Binary Search Tree)
+
+Input:
+
+Enter number of hubs: 5
+Enter hub codes:
+50 30 70 20 40
+Enter hub to search: 40
+
+ 
+
+Output:
+
+Hub Found
+Tree Height: 3
+
+—————————————————————————————————
+
+
+2 – HashMap (Parcel Tracking)
+
+Input:
+
+PEnter number of scans: 5
+
+
+
+TR101
+
+HubA
+
+
+
+TR102
+
+HubB
+
+
+
+TR101
+
+HubA
+
+
+
+TR101
+
+HubC
+
+
+
+TR102
+
+HubB
+
+
+Output:
+
+New Scan
+New Scan
+Duplicate Scan
+New Scan
+Duplicate Scan
+
+————————————————————————————————
+
+3 – Graph (BFS and DFS)
+
+Input:
+
+Enter number of hubs: 10
+H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
+
+Enter number of routes: 11
+
+H1 H2
+H1 H4
+H2 H3
+H2 H5
+H3 H6
+H4 H5
+H5 H6
+H5 H7
+H6 H8
+H7 H9
+H8 H10
+
+Enter starting hub: H1
+Enter destination hub: H6
+Enter central depot: H1
+
+Output:
+
+Shortest Route:
+H1 H2 H3 H6
+
+Total Hops: 3
+
+Reachable Hubs:
+H1 H2 H3 H6 H8 H10 H5 H7 H9 H4
+————————————————————————————————
+
+4 – Sliding Window
+
+Input:
+
+Enter number of hours: 6
+
+Enter parcel counts:
+10 20 30 40 50 60
+
+Output:
+
+Highest 4-Hour Total: 180
+Highest Average: 45.0
+Starting Hour: 3
+Ending Hour: 6
+
+—————————————————————————————————
+
+5 – Two Pointers
+
+Input:
+
+Enter delivery route:
+h1-h2-h3-h2-h1
+
+Output:
+
+Palindrome Route
+ 
+

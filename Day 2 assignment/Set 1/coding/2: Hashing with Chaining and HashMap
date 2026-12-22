@@ -1,0 +1,132 @@
+
+import java.util.HashMap;
+
+class MyHashTable {
+
+    // Node for linked list
+    class Node {
+        String key;
+        int value;
+        Node next;
+
+        Node(String key, int value) {
+            this.key = key;
+            this.value = value;
+            this.next = null;
+        }
+    }
+
+    Node[] table = new Node[100003];
+
+    // Find index
+    int getIndex(String key) {
+        return Math.floorMod(key.hashCode(), table.length);
+    }
+
+    // Insert data
+    void insert(String key, int value) {
+
+        int index = getIndex(key);
+
+        Node newNode = new Node(key, value);
+
+        // Add node at beginning of linked list
+        newNode.next = table[index];
+        table[index] = newNode;
+    }
+
+    // Search data
+    Integer search(String key) {
+
+        int index = getIndex(key);
+
+        Node temp = table[index];
+
+        while (temp != null) {
+
+            if (temp.key.equals(key)) {
+                return temp.value;
+            }
+
+            temp = temp.next;
+        }
+
+        return null;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Custom hash table
+        MyHashTable myTable = new MyHashTable();
+
+        // Built-in HashMap
+        HashMap<String, Integer> map = new HashMap<>();
+
+        // Demonstrate collision
+        System.out.println("COLLISION DEMO");
+
+        String key1 = "Aa";
+        String key2 = "BB";
+
+        System.out.println("Aa Index: " +
+                myTable.getIndex(key1));
+
+        System.out.println("BB Index: " +
+                myTable.getIndex(key2));
+
+        myTable.insert(key1, 100);
+        myTable.insert(key2, 200);
+
+        System.out.println("Aa Value: " +
+                myTable.search("Aa"));
+
+        System.out.println("BB Value: " +
+                myTable.search("BB"));
+
+        // Insert 100000 SKUs
+        System.out.println("\nINSERTING 100000 SKUs");
+
+        for (int i = 0; i < 100000; i++) {
+
+            String sku = "SKU" + i;
+
+            myTable.insert(sku, i);
+            map.put(sku, i);
+        }
+
+        // Search performance
+        String searchKey = "SKU50000";
+
+        long start1 = System.nanoTime();
+
+        for (int i = 0; i < 100000; i++) {
+            myTable.search(searchKey);
+        }
+
+        long end1 = System.nanoTime();
+
+        long customTime = end1 - start1;
+
+        long start2 = System.nanoTime();
+
+        for (int i = 0; i < 100000; i++) {
+            map.get(searchKey);
+        }
+
+        long end2 = System.nanoTime();
+
+        long mapTime = end2 - start2;
+
+        System.out.println("\nLOOKUP COMPARISON");
+
+        System.out.println("Custom Hash Table: " +
+                customTime + " nanoseconds");
+
+        System.out.println("Java HashMap: " +
+                mapTime + " nanoseconds");
+    }
+}
+

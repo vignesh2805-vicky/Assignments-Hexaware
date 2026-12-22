@@ -1,0 +1,56 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int[] requests = new int[1440];
+
+        System.out.println("Enter requests for 1440 minutes:");
+
+        // Get input
+        for (int i = 0; i < 1440; i++) {
+            requests[i] = sc.nextInt();
+        }
+
+        int window = 180;
+
+        // First 3-hour sum
+        int sum = 0;
+
+        for (int i = 0; i < window; i++) {
+            sum = sum + requests[i];
+        }
+
+        int maxSum = sum;
+        int bestStart = 0;
+
+        // Sliding window
+        for (int i = window; i < 1440; i++) {
+
+            sum = sum - requests[i - window];
+
+            sum = sum + requests[i];
+
+            if (sum > maxSum) {
+                maxSum = sum;
+                bestStart = i - window + 1;
+            }
+        }
+
+        System.out.println("Maximum requests: " + maxSum);
+
+        System.out.println("Busiest window starts at minute: "
+                + bestStart);
+
+        System.out.println("Busiest window ends at minute: "
+                + (bestStart + 179));
+
+        sc.close();
+    }
+}
+
+

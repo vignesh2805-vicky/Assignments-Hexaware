@@ -1,0 +1,130 @@
+Set 2 – Insurance Claims Processing
+
+SAMPLE INPUTS & OUTPUTS:
+
+1: Insurance Claims using BST
+
+Input:
+
+105 102 108 101 104
+107 110 103 106 109
+
+Search ID: 107
+
+Output:
+
+Inorder:
+101 102 103 104 105 106 107 108 109 110
+
+Preorder:
+105 102 101 104 103 108 107 106 110 109
+
+Postorder:
+101 103 104 102 106 107 109 110 108 105
+
+Searching: 107
+Claim Found
+
+—————————————————————————————————
+
+
+2 – Hashing and Duplicate Claim Detection
+
+Input:
+
+Policy number
+
+Incident date
+
+POL123
+
+2026-12-10
+
+POL456
+
+2026-12-11
+
+pol123
+
+2026-12-10
+
+POL789
+
+2026-12-12
+
+pol456
+
+2026-12-11
+
+
+Output:
+
+New Claim: POL123
+New Claim: POL456
+Duplicate Claim:  pol123
+New Claim: POL789
+Duplicate Claim: pol456
+
+Total Unique Claims: 3
+
+————————————————————————————————
+
+3 – Graph (BFS and DFS)
+
+Input:
+
+Enter number of stages: 4
+
+Enter stage name: Registration
+Enter stage name: Assessment
+Enter stage name: Surveyor
+Enter stage name: Settlement
+
+Enter number of connections: 3
+
+Enter from stage: Registration
+Enter to stage: Assessment
+
+Enter from stage: Assessment
+Enter to stage: Surveyor
+
+Enter from stage: Surveyor
+Enter to stage: Settlement
+
+Enter starting stage: Registration
+
+
+Output:
+
+BFS Traversal:
+Registration Assessment Surveyor Settlement
+
+————————————————————————————————
+
+4 – Sliding Window
+
+Input:
+
+120 150 180 90 110 130 140
+
+Output:
+
+Longest Consecutive Days: 3
+
+—————————————————————————————————
+
+5 – Two Pointers
+
+Input:
+
+First List:
+10 30 50
+
+Second List:
+20 40 60
+
+Output:
+
+Merged List:
+10 20 30 40 50 60
+

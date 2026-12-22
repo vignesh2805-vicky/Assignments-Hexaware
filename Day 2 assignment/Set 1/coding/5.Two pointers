@@ -1,0 +1,42 @@
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] orders = {10, 20, 30, 40, 50, 60};
+
+        int target = 70;
+
+        int left = 0;
+
+        int right = orders.length - 1;
+
+        System.out.println("Pairs:");
+
+        while (left < right) {
+
+            int sum = orders[left] + orders[right];
+
+            if (sum == target) {
+
+                System.out.println(
+                    orders[left] + " + " +
+                    orders[right] + " = " + target
+                );
+
+                left++;
+                right--;
+            }
+
+            else if (sum < target) {
+
+                left++;
+            }
+
+            else {
+
+                right--;
+            }
+        }
+    }
+}

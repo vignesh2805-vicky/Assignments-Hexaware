@@ -1,0 +1,116 @@
+
+class Node {
+    int data;
+    Node left, right;
+
+    Node(int value) {
+        data = value;
+        left = null;
+        right = null;
+    }
+}
+
+public class Main {
+
+    Node root = null;
+
+    // Insert
+    Node insert(Node root, int value) {
+
+        if (root == null) {
+            return new Node(value);
+        }
+
+        if (value < root.data) {
+            root.left = insert(root.left, value);
+        }
+        else if (value > root.data) {
+            root.right = insert(root.right, value);
+        }
+
+        return root;
+    }
+
+    // Search
+    boolean search(Node root, int value) {
+
+        if (root == null) {
+            return false;
+        }
+
+        if (root.data == value) {
+            return true;
+        }
+
+        if (value < root.data) {
+            return search(root.left, value);
+        }
+        else {
+            return search(root.right, value);
+        }
+    }
+
+    // Inorder
+    void inorder(Node root) {
+
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.data + " ");
+            inorder(root.right);
+        }
+    }
+
+    // Preorder
+    void preorder(Node root) {
+
+        if (root != null) {
+            System.out.print(root.data + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    // Postorder
+    void postorder(Node root) {
+
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.data + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Main tree = new Main();
+
+        int[] ids = {
+            105, 102, 108, 101, 104,
+            107, 110, 103, 106, 109
+        };
+
+        for (int id : ids) {
+            tree.root = tree.insert(tree.root, id);
+        }
+
+        System.out.println("Inorder:");
+        tree.inorder(tree.root);
+
+        System.out.println("\nPreorder:");
+        tree.preorder(tree.root);
+
+        System.out.println("\nPostorder:");
+        tree.postorder(tree.root);
+
+        int key = 107;
+
+        System.out.println("\nSearching: " + key);
+
+        if (tree.search(tree.root, key)) {
+            System.out.println("Claim Found");
+        }
+        else {
+            System.out.println("Claim Not Found");
+        }
+    }
+}

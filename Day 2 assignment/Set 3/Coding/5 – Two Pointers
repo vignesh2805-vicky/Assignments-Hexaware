@@ -1,0 +1,58 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter delivery route: ");
+
+        String route = sc.nextLine();
+
+        // Convert to uppercase
+        route = route.toUpperCase();
+
+        // Replace separators with spaces
+        route = route.replace("-", " ");
+        route = route.replace(",", " ");
+        route = route.replace(">", " ");
+
+        // Split into hub codes
+        String[] hubs = route.trim().split("\\s+");
+
+        int left = 0;
+
+        int right = hubs.length - 1;
+
+        boolean result = true;
+
+        // Compare both sides
+        while (left < right) {
+
+            if (!hubs[left].equals(hubs[right])) {
+
+                result = false;
+
+                break;
+            }
+
+            left++;
+
+            right--;
+        }
+
+        if (result) {
+
+            System.out.println("Palindrome Route");
+        }
+        else {
+
+            System.out.println("Not a Palindrome Route");
+        }
+
+        sc.close();
+    }
+}
+
